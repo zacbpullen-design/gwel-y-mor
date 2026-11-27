@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gwel y Môr | Beachfront Holiday Apartment in New Quay, Ceredigion, Wales</title>
+<meta name="description" content="Family-run beachfront holiday apartment in New Quay, Ceredigion. Three bedrooms, sleeps six, 30 metres from Dolau Beach, with six large sea-view windows over Cardigan Bay. Book direct by email.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐬</text></svg>">
+<meta property="og:title" content="Gwel y Môr, beachfront apartment in New Quay, Wales">
+<meta property="og:description" content="Sleeps six, 30 metres from the beach, six large windows over Cardigan Bay.">
+<meta property="og:image" content="images/hero-share.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VacationRental",
+  "name": "Gwel y Môr",
+  "description": "Family-run three-bedroom beachfront holiday apartment in New Quay, Ceredigion, 30 metres from Dolau Beach, with six sea-view windows over Cardigan Bay.",
+  "image": "images/hero-share.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Wellington Place",
+    "addressLocality": "New Quay",
+    "addressRegion": "Ceredigion",
+    "addressCountry": "GB"
+  },
+  "containsPlace": {
+    "@type": "Accommodation",
+    "additionalType": "EntirePlace",
+    "numberOfBedrooms": 3,
+    "numberOfBathroomsTotal": 2,
+    "occupancy": { "@type": "QuantitativeValue", "value": 6 }
+  }
+}
+</script>
+
+<style>
+/* Colours taken from the apartment: grey-white walls, navy sofa,
+   teal twin headboards, sage main headboard, watercolour heather throws, oak furniture. */
+:root {
+  --wall: #f5f4f0;
+  --surface: #ffffff;
+  --ink: #1f2944;
+  --ink-soft: #55607a;
+  --navy: #1e2b4f;
+  --teal: #2f7f82;
+  --teal-soft: #d7e9e8;
+  --sage: #8e9b6b;
+  --heather: #7e6fa3;
+  --oak: #b98a55;
+  --line: #dfddd6;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --wall: #141a2b;
+    --surface: #1c2438;
+    --ink: #eceef4;
+    --ink-soft: #aab2c6;
+    --navy: #0f1525;
+    --teal: #6fc0c2;
+    --teal-soft: #22393d;
+    --sage: #a9b58a;
+    --heather: #b2a5d6;
+    --oak: #d3a874;
+    --line: #2c3650;
+    color-scheme: dark;
+  }
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--teal); }
+:focus-visible { outline: 3px solid var(--heather); outline-offset: 3px; }
+h1, h2, h3 { font-family: "Young Serif", Georgia, serif; font-weight: 400; line-height: 1.15; margin: 0; }
+p { margin: 0 0 1rem; }
+.wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem; }
+.prose { max-width: 38rem; }
+section { padding: 4.5rem 0; }
+section h2 { font-size: clamp(2rem, 4.5vw, 2.9rem); margin-bottom: 1.25rem; }
+.lead { font-size: 1.2rem; color: var(--ink-soft); }
+.btn {
+  display: inline-block; padding: .85rem 1.5rem; border-radius: 2rem;
+  background: var(--teal); color: #fff; font-weight: 600; text-decoration: none;
+}
+@media (prefers-color-scheme: dark) { .btn { color: #0f1525; } }
+.btn:hover { filter: brightness(1.08); }
+
+/* Hero: the view through one of the six windows */
+.hero {
+  position: relative; min-height: 92vh; display: grid; align-items: end;
+  color: #fff; background: var(--navy) url("images/window-dining.avif") center 40% / cover no-repeat;
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(18, 26, 48, .85) 0%, rgba(18, 26, 48, .35) 45%, rgba(18, 26, 48, 0) 75%);
+}
+.hero .wrap { position: relative; z-index: 1; width: 100%; padding-bottom: 3.5rem; }
+.hero h1 { font-size: clamp(3.6rem, 12vw, 8.5rem); letter-spacing: -.01em; }
+.hero .tag { font-size: clamp(1.2rem, 2.8vw, 1.6rem); max-width: 34rem; margin: .5rem 0 1.75rem; }
+.hero .rating { margin-top: 1.25rem; font-size: .95rem; opacity: .9; }
+.hero .rating a { color: #fff; }
+
+/* Quick facts bar */
+.facts { background: var(--surface); border-bottom: 1px solid var(--line); }
+.facts ul {
+  list-style: none; margin: 0 auto; padding: 1.25rem; max-width: 70rem;
+  display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+}
+.facts li { display: flex; flex-direction: column; }
+.facts strong { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: 1.5rem; color: var(--teal); }
+.facts span { color: var(--ink-soft); font-size: .95rem; }
+
+/* Beach */
+.beach { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 54rem) { .beach { grid-template-columns: 1.3fr 1fr; } }
+.beach img { border-radius: 1rem; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.distances { list-style: none; padding: 0; margin: 1.5rem 0 0; border-top: 1px solid var(--line); }
+.distances li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.distances b { color: var(--teal); font-weight: 600; white-space: nowrap; }
+
+/* Six windows: the memorable element. Each photo sits in a window-like frame. */
+.windows-sec { background: var(--navy); color: #eceef4; }
+.windows-sec .lead { color: #c3c9da; }
+.windows {
+  display: grid; gap: 1.1rem; margin-top: 2.5rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 48rem) { .windows { grid-template-columns: repeat(3, 1fr); } }
+.windows figure { margin: 0; }
+.windows .frame {
+  position: relative; border: .55rem solid #f3f1ec; border-radius: .25rem;
+  aspect-ratio: 3 / 4; overflow: hidden; background: #2a3a63;
+}
+.windows .frame::before, .windows .frame::after {
+  content: ""; position: absolute; background: #f3f1ec; z-index: 1;
+}
+.windows .frame::before { left: 0; right: 0; top: 28%; height: .4rem; }
+.windows .frame::after { top: 0; height: 28%; left: 50%; width: .4rem; transform: translateX(-50%); }
+.windows img { width: 100%; height: 100%; object-fit: cover; }
+.windows figcaption { margin-top: .6rem; font-size: .95rem; color: #c3c9da; }
+.windows-num { font-family: "Young Serif", Georgia, serif; color: var(--heather); }
+
+/* Rooms */
+.rooms-grid { display: grid; gap: 2.5rem; }
+@media (min-width: 54rem) { .rooms-grid { grid-template-columns: 1fr 1fr; } }
+.room-list { margin: 0; }
+.room-list dt { font-weight: 600; margin-top: 1rem; }
+.room-list dt:first-child { margin-top: 0; }
+.room-list dd { margin: 0; color: var(--ink-soft); }
+.gallery { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); margin-top: 3rem; }
+.gallery button {
+  padding: 0; border: 0; background: var(--line); border-radius: .5rem; overflow: hidden;
+  aspect-ratio: 4 / 3; cursor: zoom-in;
+}
+.gallery img { width: 100%; height: 100%; object-fit: cover; }
+.gallery .feature { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+
+dialog { padding: 0; border: 0; background: transparent; max-width: 94vw; max-height: 92vh; }
+dialog::backdrop { background: rgba(10, 14, 28, .88); }
+dialog img { max-width: 94vw; max-height: 84vh; border-radius: .5rem; }
+dialog p { color: #fff; text-align: center; margin: .6rem 0 0; }
+dialog .close {
+  position: fixed; top: calc(env(safe-area-inset-top, 0px) + 1rem); right: 1rem;
+  font: 600 1rem "Figtree", sans-serif; padding: .5rem 1rem; border-radius: 2rem; border: 0; cursor: pointer;
+}
+
+/* New Quay */
+.nq { background: var(--teal-soft); }
+.award {
+  border-left: .35rem solid var(--heather); padding: .25rem 0 .25rem 1.25rem; margin: 2rem 0;
+  font-family: "Young Serif", Georgia, serif; font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.3; max-width: 40rem;
+}
+.award small { display: block; font-family: "Figtree", sans-serif; font-size: .95rem; color: var(--ink-soft); margin-top: .5rem; }
+.nq-photos { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin: 2.5rem 0; }
+.nq-photos figure { margin: 0; }
+.nq-photos img { border-radius: .5rem; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.nq-photos figcaption { font-size: .92rem; color: var(--ink-soft); margin-top: .35rem; }
+.things { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.things h3 { font-size: 1.3rem; margin-bottom: .4rem; }
+.things p { color: var(--ink-soft); margin: 0; }
+
+/* Nearby + map */
+.nearby { display: grid; gap: 2rem; }
+@media (min-width: 58rem) { .nearby { grid-template-columns: 22rem 1fr; } }
+.place-groups h3 { font-size: 1.25rem; margin: 1.5rem 0 .5rem; }
+.place-groups h3:first-child { margin-top: 0; }
+.place-groups ul { list-style: none; margin: 0; padding: 0; }
+.place-groups button {
+  display: flex; align-items: baseline; gap: .6rem; width: 100%; text-align: left;
+  font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--line);
+  padding: .55rem 0; cursor: pointer;
+}
+.place-groups button:hover .pname { color: var(--teal); }
+.dot { width: .7rem; height: .7rem; border-radius: 50%; flex: none; transform: translateY(.05rem); }
+.pname { font-weight: 600; }
+.pnote { color: var(--ink-soft); font-size: .92rem; }
+#map { min-height: 30rem; height: 100%; border-radius: 1rem; border: 1px solid var(--line); z-index: 0; }
+.home-pin {
+  background: var(--heather); color: #fff; border: 3px solid #fff; border-radius: 50%;
+  width: 2.4rem !important; height: 2.4rem !important; display: grid; place-items: center;
+  font-size: 1.1rem; box-shadow: 0 2px 6px rgba(0,0,0,.35);
+}
+.place-pin { border: 2px solid #fff; border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+
+/* Prices */
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 30rem; background: var(--surface); border-radius: .75rem; overflow: hidden; }
+th, td { text-align: left; padding: .9rem 1.1rem; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; }
+td:last-child, th:last-child { text-align: right; }
+.note { color: var(--ink-soft); font-size: .95rem; margin-top: 1rem; }
+
+/* Calendar */
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.cal-nav { display: flex; gap: .5rem; }
+.cal-nav button {
+  font: inherit; font-weight: 600; padding: .5rem 1rem; border-radius: 2rem;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.cal-nav button:disabled { opacity: .4; cursor: default; }
+.months { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.month { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem; }
+.month h3 { font-size: 1.15rem; margin-bottom: .6rem; }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; font-size: .9rem; }
+.days .dow { color: var(--ink-soft); font-weight: 600; font-size: .75rem; padding-bottom: .25rem; }
+.days .d { padding: .35rem 0; border-radius: .3rem; }
+.days .booked { background: var(--line); color: var(--ink-soft); text-decoration: line-through; }
+.days .past { opacity: .35; }
+.legend { display: flex; gap: 1.5rem; margin-top: 1rem; font-size: .9rem; color: var(--ink-soft); }
+.legend span::before { content: ""; display: inline-block; width: .9rem; height: .9rem; border-radius: .2rem; margin-right: .4rem; vertical-align: -.1rem; border: 1px solid var(--line); background: var(--surface); }
+.legend .lb::before { background: var(--line); }
+
+/* Contact */
+.contact { background: var(--navy); color: #eceef4; }
+.contact-grid { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 54rem) { .contact-grid { grid-template-columns: 1.2fr 1fr; } }
+.contact .lead { color: #c3c9da; }
+.promise { list-style: none; padding: 0; margin: 1.5rem 0 2rem; }
+.promise li { padding: .5rem 0 .5rem 1.6rem; position: relative; }
+.promise li::before { content: ""; position: absolute; left: 0; top: 1rem; width: .7rem; height: .7rem; border-radius: 50%; background: var(--sage); }
+.contact img { border-radius: 1rem; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+footer { padding: 2rem 0; font-size: .9rem; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Gwel y Môr</h1>
+    <p class="tag">Welsh for “sea view”. A family-run beachfront apartment in New Quay, 30 metres from the sand, with six large windows over Cardigan Bay.</p>
+    <a class="btn" href="#contact">Check dates and book direct</a>
+    <p class="rating">★ 4.74 from 42 guest reviews on <a href="https://www.airbnb.co.uk/rooms/49238820">Airbnb</a></p>
+  </div>
+</header>
+
+<div class="facts">
+  <ul>
+    <li><strong>30 m</strong><span>to Dolau Beach</span></li>
+    <li><strong>6</strong><span>sea-view windows</span></li>
+    <li><strong>3</strong><span>bedrooms, sleeps 6</span></li>
+    <li><strong>2</strong><span>bathrooms, one en-suite</span></li>
+    <li><strong>24/7</strong><span>support from the family</span></li>
+  </ul>
+</div>
+
+<main>
+  <section id="beach">
+    <div class="wrap beach">
+      <img src="images/beach-in-front.avif" alt="Dolau Beach and Cardigan Bay directly in front of Gwel y Môr, New Quay" width="1440" height="1080">
+      <div>
+        <h2>The beach is across the road</h2>
+        <p class="lead">Step out of the front door and you're on Dolau Beach, about 30 metres away. No car, no packing up for the day: pop back for lunch, a jumper or a cup of tea whenever you like.</p>
+        <p>Dolau Beach (Traeth y Dolau) and New Quay Harbour beach both hold the 2026 Wales Seaside Award for water quality, safety and facilities.</p>
+        <ul class="distances">
+          <li><span>Dolau Beach</span><b>30 m</b></li>
+          <li><span>Pepper Pot restaurant and bar</span><b>100 m</b></li>
+          <li><span>Harbour, quayside and boat trips</span><b>150 m</b></li>
+          <li><span>Public car park</span><b>30 m</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="windows-sec" id="windows">
+    <div class="wrap">
+      <h2>Six windows on Cardigan Bay</h2>
+      <p class="lead prose">The lounge, kitchen and bedrooms all look straight out to sea. Bottlenose dolphins and seals swim past most days, and you can watch them from your breakfast table.</p>
+      <div class="windows">
+        <figure><div class="frame"><img src="images/window-dining.avif" alt="Sea view through the dining room window" loading="lazy"></div><figcaption><span class="windows-num">1</span> From the dining table</figcaption></figure>
+        <figure><div class="frame"><img src="images/window-lounge.avif" alt="Sea view through the lounge window" loading="lazy"></div><figcaption><span class="windows-num">2</span> From the lounge</figcaption></figure>
+        <figure><div class="frame"><img src="images/window-kitchen.avif" alt="Cardigan Bay from the kitchen window" loading="lazy"></div><figcaption><span class="windows-num">3</span> From the kitchen</figcaption></figure>
+        <figure><div class="frame"><img src="images/window-kitchen-2.avif" alt="Beach view from the kitchen worktop" loading="lazy"></div><figcaption><span class="windows-num">4</span> Over the beach</figcaption></figure>
+        <figure><div class="frame"><img src="images/window-view.avif" alt="Open sea view from one of the apartment's windows" loading="lazy"></div><figcaption><span class="windows-num">5</span> Out to the horizon</figcaption></figure>
+        <figure><div class="frame"><img src="images/window-view-2.avif" alt="Looking down on the beach from the apartment" loading="lazy"></div><figcaption><span class="windows-num">6</span> Down to the sand</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="rooms">
+    <div class="wrap">
+      <div class="rooms-grid">
+        <div class="prose">
+          <h2>Inside the apartment</h2>
+          <p>Gwel y Môr is on the first floor of a Grade II listed sail loft and warehouse built in the 1850s, now converted into a bright, comfortable home for up to six.</p>
+          <p>Bed linen and towels are provided, along with central heating, free Wi-Fi and a fully equipped kitchen. We leave the basics, such as salt, pepper and cooking oil, for you to use.</p>
+          <p>Parking: you can load and unload just below the apartment, and there's a public car park about 30 metres away.</p>
+        </div>
+        <dl class="room-list">
+          <dt>Lounge and dining</dt><dd>Sea views, sofas for six, dining table for six, Freeview TV, books and games.</dd>
+          <dt>Kitchen</dt><dd>Sea views, full-size cooker, dishwasher, washer-dryer, fridge-freezer and microwave.</dd>
+          <dt>Main bedroom</dt><dd>King-size bed, three sea and harbour view windows, TV, en-suite with bath and shower.</dd>
+          <dt>Twin bedroom</dt><dd>Two single beds with sea views.</dd>
+          <dt>Third bedroom</dt><dd>King-size bed.</dd>
+          <dt>Family bathroom</dt><dd>Full-size bath and shower.</dd>
+        </dl>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <button type="button" class="feature"><img src="images/living-room.avif" alt="Spacious living room with navy and leather sofas, dining table and sea-view windows" loading="lazy"></button>
+        <button type="button"><img src="images/dining.avif" alt="Dining table laid for breakfast with sea views" loading="lazy"></button>
+        <button type="button"><img src="images/lounge.avif" alt="Lounge with sofas and sea-view window" loading="lazy"></button>
+        <button type="button"><img src="images/lounge-2.avif" alt="Navy sofa beside a sea-view window" loading="lazy"></button>
+        <button type="button"><img src="images/lounge-dining.avif" alt="Open lounge and dining area" loading="lazy"></button>
+        <button type="button"><img src="images/dining-2.avif" alt="Dining area by the window" loading="lazy"></button>
+        <button type="button"><img src="images/kitchen.avif" alt="Kitchen with white cabinets" loading="lazy"></button>
+        <button type="button"><img src="images/kitchen-2.avif" alt="Kitchen from the doorway" loading="lazy"></button>
+        <button type="button"><img src="images/bedroom-main.avif" alt="Main bedroom with king-size bed and sea-view windows" loading="lazy"></button>
+        <button type="button"><img src="images/bedroom-main-2.avif" alt="Main bedroom" loading="lazy"></button>
+        <button type="button"><img src="images/bedroom-main-3.avif" alt="Main bedroom with sage headboard" loading="lazy"></button>
+        <button type="button"><img src="images/ensuite.avif" alt="En-suite bathroom with bath and shower" loading="lazy"></button>
+        <button type="button"><img src="images/bedroom-twin.avif" alt="Twin bedroom with teal headboards and sea view" loading="lazy"></button>
+        <button type="button"><img src="images/bedroom-twin-2.avif" alt="Twin bedroom" loading="lazy"></button>
+        <button type="button"><img src="images/bedroom-third.avif" alt="Third bedroom with king-size bed" loading="lazy"></button>
+        <button type="button"><img src="images/bathroom.avif" alt="Family bathroom with bath" loading="lazy"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="nq" id="new-quay">
+    <div class="wrap">
+      <h2>New Quay, Ceredigion</h2>
+      <p class="lead prose">A small, lively harbour village on the Cardigan Bay coast of west Wales, and one of the UK's best spots for seeing wild dolphins.</p>
+      <p class="award">Named the UK's most beautiful coastal town in 2026, ahead of North Berwick, Looe and Tenby.
+        <small>HolidayCars.com ranking, May 2026, as reported by <a href="https://nation.cymru/news/welsh-location-named-uks-most-beautiful-coastal-town-5/">Nation.Cymru</a>.</small>
+      </p>
+      <div class="nq-photos">
+        <figure><img src="images/dolphins.avif" alt="Bottlenose dolphin leaping in Cardigan Bay off New Quay" loading="lazy"><figcaption>Dolphins in the bay</figcaption></figure>
+        <figure><img src="images/sunset.avif" alt="Sunset over the sea from New Quay harbour" loading="lazy"><figcaption>Sunset from the harbour</figcaption></figure>
+        <figure><img src="images/bay.avif" alt="New Quay harbour and the sweep of Cardigan Bay from above" loading="lazy"><figcaption>The harbour and the bay</figcaption></figure>
+        <figure><img src="images/cliff-walk.avif" alt="Wales Coast Path cliffs near New Quay" loading="lazy"><figcaption>The cliff walk from the apartment</figcaption></figure>
+      </div>
+      <div class="things">
+        <div><h3>Dolphins and seals</h3><p>Britain's biggest pod of resident bottlenose dolphins lives in Cardigan Bay, and they're often seen from the harbour wall. Boat trips leave from the quay.</p></div>
+        <div><h3>Beaches</h3><p>Dolau Beach is in front of the apartment, Harbour Beach is next door, and the quieter Traeth Gwyn and Cei Bach beaches are a short walk along the coast.</p></div>
+        <div><h3>Coast path</h3><p>The Wales Coast Path runs through the village, with cliff-top walks towards Cei Bach and Aberaeron.</p></div>
+        <div><h3>Dylan Thomas</h3><p>The poet lived in New Quay and drew on it for <i>Under Milk Wood</i>. A signposted trail takes in his favourite haunts, including the Black Lion.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nearby">
+    <div class="wrap">
+      <h2>Pubs, food and shops on the doorstep</h2>
+      <p class="lead prose">Everything in the village is a short walk from the front door. Tap a place to find it on the map.</p>
+      <div class="nearby">
+        <div class="place-groups" id="place-list"></div>
+        <div id="map" role="region" aria-label="Map of Gwel y Môr and nearby places"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <h2>Prices</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Season</th><th scope="col">Dates</th><th scope="col">Per week</th></tr></thead>
+          <tbody>
+            <tr><td>Low season</td><td>[e.g. Nov to Mar]</td><td>£[000]</td></tr>
+            <tr><td>Mid season</td><td>[e.g. Apr to Jun, Sep to Oct]</td><td>£[000]</td></tr>
+            <tr><td>High season</td><td>[e.g. Jul to Aug]</td><td>£[000]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">[Short breaks, minimum stay and cleaning fee details go here.]</p>
+    </div>
+  </section>
+
+  <section id="availability">
+    <div class="wrap">
+      <div class="cal-head">
+        <h2>Availability</h2>
+        <div class="cal-nav">
+          <button type="button" id="prev" aria-label="Earlier months">Earlier</button>
+          <button type="button" id="next" aria-label="Later months">Later</button>
+        </div>
+      </div>
+      <div class="months" id="months" aria-live="polite"></div>
+      <div class="legend"><span>Available</span><span class="lb">Booked</span></div>
+      <p class="note" id="updated"></p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Book direct with our family</h2>
+        <p class="lead">Gwel y Môr is owned and run by our family. Email us your dates and how many are in your party, and we'll come back to you with a price.</p>
+        <ul class="promise">
+          <li>You deal with us directly, not an agency.</li>
+          <li>Support 24 hours a day, 7 days a week during your stay.</li>
+          <li>Hosting guests in New Quay for six years.</li>
+        </ul>
+        <a class="btn" id="email-link" href="#contact">Email us</a>
+      </div>
+      <img src="images/sunset.avif" alt="Sunset over Cardigan Bay from New Quay" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Gwel y Môr, Wellington Place, New Quay, Ceredigion, Wales. Map data © OpenStreetMap contributors.</div>
+</footer>
+
+<dialog id="viewer" aria-label="Photo">
+  <button class="close" type="button" id="viewer-close">Close</button>
+  <img id="viewer-img" alt="">
+  <p id="viewer-cap"></p>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+// ---------- Email (split so spam bots don't find it) ----------
+const EMAIL_USER = "your.name";      // part before the @
+const EMAIL_DOMAIN = "example.com";  // part after the @
+const emailLink = document.getElementById("email-link");
+const addr = EMAIL_USER + "@" + EMAIL_DOMAIN;
+emailLink.href = "mailto:" + addr + "?subject=" + encodeURIComponent("Gwel y Môr booking enquiry");
+emailLink.textContent = "Email " + addr;
+
+// ---------- Photo viewer ----------
+const viewer = document.getElementById("viewer");
+document.querySelectorAll("#gallery button").forEach(b => {
+  b.addEventListener("click", () => {
+    const img = b.querySelector("img");
+    document.getElementById("viewer-img").src = img.src;
+    document.getElementById("viewer-img").alt = img.alt;
+    document.getElementById("viewer-cap").textContent = img.alt;
+    viewer.showModal();
+  });
+});
+document.getElementById("viewer-close").onclick = () => viewer.close();
+viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+
+// ---------- Nearby places and map ----------
+// Pin positions are approximate. To correct one: right-click the spot in Google Maps,
+// click the coordinates at the top of the menu to copy them, and paste them here.
+const HOME = { name: "Gwel y Môr", lat: 52.2157, lng: -4.3580 };
+const GROUPS = {
+  "Pubs":            "#2f7f82",
+  "Food":            "#b98a55",
+  "Shops and trips": "#8e9b6b",
+  "Beaches":         "#4d6fb8"
+};
+const PLACES = [
+  { group: "Pubs", name: "The Black Lion", note: "Glanmor Terrace. Dylan Thomas's local", lat: 52.2146, lng: -4.3570 },
+  { group: "Pubs", name: "Penwig Hotel", note: "South John Street, seafront", lat: 52.2152, lng: -4.3566 },
+  { group: "Pubs", name: "Jitterbug", note: "Church Street", lat: 52.2152, lng: -4.3590 },
+  { group: "Pubs", name: "Sea Horse Inn", note: "Uplands Square", lat: 52.2135, lng: -4.3595 },
+  { group: "Pubs", name: "New Quay Yacht Club", note: "Pier Buildings, harbour", lat: 52.2158, lng: -4.3550 },
+  { group: "Food", name: "The Pepper Pot", note: "Church Street, 100 m. Sea-view terrace", lat: 52.2155, lng: -4.3586 },
+  { group: "Food", name: "The Lime Crab", note: "Harbour front. Seafood and chips", lat: 52.2156, lng: -4.3552 },
+  { group: "Food", name: "Morwyr / Mariners", note: "South John Street. Eat in or takeaway", lat: 52.2154, lng: -4.3587 },
+  { group: "Shops and trips", name: "The Shell Shop", note: "100 m", lat: 52.2154, lng: -4.3583 },
+  { group: "Shops and trips", name: "New Quay Boat Trips", note: "Dolphin-watching trips from the harbour", lat: 52.2153, lng: -4.3553 },
+  { group: "Beaches", name: "Dolau Beach", note: "30 m, right in front", lat: 52.2163, lng: -4.3577 },
+  { group: "Beaches", name: "Harbour Beach", note: "Next to the harbour", lat: 52.2150, lng: -4.3560 }
+];
+
+const map = L.map("map", { scrollWheelZoom: false }).setView([HOME.lat, HOME.lng], 17);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+
+L.marker([HOME.lat, HOME.lng], {
+  icon: L.divIcon({ className: "home-pin", html: "🏠", iconSize: [38, 38], iconAnchor: [19, 19] }),
+  zIndexOffset: 1000,
+  title: HOME.name
+}).addTo(map).bindPopup("<b>Gwel y Môr</b><br>Your apartment");
+
+const listEl = document.getElementById("place-list");
+const markers = [];
+Object.entries(GROUPS).forEach(([group, colour]) => {
+  const items = PLACES.filter(p => p.group === group);
+  if (!items.length) return;
+  listEl.insertAdjacentHTML("beforeend", "<h3>" + group + "</h3>");
+  const ul = document.createElement("ul");
+  items.forEach(p => {
+    const m = L.marker([p.lat, p.lng], {
+      icon: L.divIcon({ className: "place-pin", html: "", iconSize: [16, 16], iconAnchor: [8, 8] }),
+      title: p.name
+    }).addTo(map).bindPopup("<b>" + p.name + "</b><br>" + p.note);
+    m.getElement().style.background = colour;
+    markers.push(m);
+    const li = document.createElement("li");
+    li.innerHTML = '<button type="button"><span class="dot" style="background:' + colour + '"></span>' +
+      '<span><span class="pname">' + p.name + '</span><br><span class="pnote">' + p.note + "</span></span></button>";
+    li.querySelector("button").onclick = () => {
+      map.setView([p.lat, p.lng], 18);
+      m.openPopup();
+      document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    ul.appendChild(li);
+  });
+  listEl.appendChild(ul);
+});
+map.fitBounds(L.latLngBounds([[HOME.lat, HOME.lng], ...PLACES.map(p => [p.lat, p.lng])]).pad(0.15));
+
+// ---------- Availability calendar (reads availability.json) ----------
+const SHOW = 3, MAX_AHEAD = 18;
+const monthsEl = document.getElementById("months");
+const today = new Date(); today.setHours(0, 0, 0, 0);
+let offset = 0;
+const booked = new Set();
+const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+
+function renderCal() {
+  monthsEl.innerHTML = "";
+  for (let k = 0; k < SHOW; k++) {
+    const first = new Date(today.getFullYear(), today.getMonth() + offset + k, 1);
+    const box = document.createElement("div");
+    box.className = "month";
+    box.innerHTML = "<h3>" + first.toLocaleDateString("en-GB", { month: "long", year: "numeric" }) + "</h3>";
+    const grid = document.createElement("div");
+    grid.className = "days";
+    ["M", "T", "W", "T", "F", "S", "S"].forEach(x => grid.insertAdjacentHTML("beforeend", '<div class="dow" aria-hidden="true">' + x + "</div>"));
+    for (let i = 0; i < (first.getDay() + 6) % 7; i++) grid.insertAdjacentHTML("beforeend", "<div></div>");
+    const daysIn = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    for (let d = 1; d <= daysIn; d++) {
+      const date = new Date(first.getFullYear(), first.getMonth(), d);
+      const cell = document.createElement("div");
+      cell.className = "d";
+      cell.textContent = d;
+      if (date < today) cell.classList.add("past");
+      else if (booked.has(iso(date))) { cell.classList.add("booked"); cell.setAttribute("aria-label", d + " booked"); }
+      grid.appendChild(cell);
+    }
+    box.appendChild(grid);
+    monthsEl.appendChild(box);
+  }
+  document.getElementById("prev").disabled = offset === 0;
+  document.getElementById("next").disabled = offset + SHOW >= MAX_AHEAD;
+}
+document.getElementById("prev").onclick = () => { offset = Math.max(0, offset - SHOW); renderCal(); };
+document.getElementById("next").onclick = () => { offset += SHOW; renderCal(); };
+
+fetch("availability.json", { cache: "no-store" })
+  .then(r => r.json())
+  .then(data => {
+    (data.booked || []).forEach(b => {
+      const d = new Date(b.start + "T00:00:00"), end = new Date(b.end + "T00:00:00");
+      while (d < end) { booked.add(iso(d)); d.setDate(d.getDate() + 1); }
+    });
+    if (data.updated) {
+      document.getElementById("updated").textContent = "Last updated " +
+        new Date(data.updated + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) +
+        ". Please email to confirm dates.";
+    }
+    renderCal();
+  })
+  .catch(() => {
+    renderCal();
+    document.getElementById("updated").textContent = "The calendar couldn't load. Please email us to check dates.";
+  });
+</script>
+</body>
+</html>
