@@ -83,7 +83,8 @@ body {
   color: var(--ink);
   font: 400 1.0625rem/1.65 "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
+body { overflow-x: hidden; }
 a { color: var(--teal); }
 :focus-visible { outline: 3px solid var(--heather); outline-offset: 3px; }
 h1, h2, h3 { font-family: "Young Serif", Georgia, serif; font-weight: 400; line-height: 1.15; margin: 0; }
@@ -127,8 +128,14 @@ section h2 { font-size: clamp(2rem, 4.5vw, 2.9rem); margin-bottom: 1.25rem; }
 
 /* Beach */
 .beach { display: grid; gap: 2.5rem; align-items: center; }
-@media (min-width: 54rem) { .beach { grid-template-columns: 1.3fr 1fr; } }
-.beach img { border-radius: 1rem; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (min-width: 54rem) { .beach { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } }
+.beach-photos { display: grid; gap: 1rem; }
+.beach-photos figure { margin: 0; }
+.beach-photos img { border-radius: 1rem; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.beach-photos figcaption { font-size: .92rem; color: var(--ink-soft); margin-top: .4rem; }
+.cta-row { margin: 2.75rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.cta-row span { color: var(--ink-soft); }
+.windows-sec .cta-row span { color: #c3c9da; }
 .distances { list-style: none; padding: 0; margin: 1.5rem 0 0; border-top: 1px solid var(--line); }
 .distances li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
 .distances b { color: var(--teal); font-weight: 600; white-space: nowrap; }
@@ -157,7 +164,7 @@ section h2 { font-size: clamp(2rem, 4.5vw, 2.9rem); margin-bottom: 1.25rem; }
 
 /* Rooms */
 .rooms-grid { display: grid; gap: 2.5rem; }
-@media (min-width: 54rem) { .rooms-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 54rem) { .rooms-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .room-list { margin: 0; }
 .room-list dt { font-weight: 600; margin-top: 1rem; }
 .room-list dt:first-child { margin-top: 0; }
@@ -196,7 +203,7 @@ dialog .close {
 
 /* Nearby + map */
 .nearby { display: grid; gap: 2rem; }
-@media (min-width: 58rem) { .nearby { grid-template-columns: 22rem 1fr; } }
+@media (min-width: 58rem) { .nearby { grid-template-columns: 22rem minmax(0, 1fr); } }
 .place-groups h3 { font-size: 1.25rem; margin: 1.5rem 0 .5rem; }
 .place-groups h3:first-child { margin-top: 0; }
 .place-groups ul { list-style: none; margin: 0; padding: 0; }
@@ -245,10 +252,32 @@ td:last-child, th:last-child { text-align: right; }
 .legend span::before { content: ""; display: inline-block; width: .9rem; height: .9rem; border-radius: .2rem; margin-right: .4rem; vertical-align: -.1rem; border: 1px solid var(--line); background: var(--surface); }
 .legend .lb::before { background: var(--line); }
 
+
+.book-options { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn-alt { background: transparent; color: #eceef4; box-shadow: inset 0 0 0 2px #eceef4; }
+@media (prefers-color-scheme: dark) { .btn-alt { color: #eceef4; } }
+.rules { margin: 0; padding-left: 1.25rem; }
+/* FAQ */
+.faq { max-width: 46rem; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  cursor: pointer; list-style: none; padding: 1.1rem 2rem 1.1rem 0; position: relative;
+  font-family: "Young Serif", Georgia, serif; font-size: 1.2rem;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: .25rem; top: 1rem; font-size: 1.4rem; color: var(--teal); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details > div { padding: 0 0 1.25rem; color: var(--ink-soft); }
+.faq b { color: var(--ink); font-weight: 600; }
+.steps { padding-left: 1.25rem; margin: 0 0 1rem; }
+.steps li { margin-bottom: .5rem; }
+.drive { list-style: none; padding: 0; margin: 0 0 1rem; max-width: 22rem; }
+.drive li { display: flex; justify-content: space-between; padding: .35rem 0; border-bottom: 1px dashed var(--line); }
+
 /* Contact */
 .contact { background: var(--navy); color: #eceef4; }
 .contact-grid { display: grid; gap: 2.5rem; align-items: center; }
-@media (min-width: 54rem) { .contact-grid { grid-template-columns: 1.2fr 1fr; } }
+@media (min-width: 54rem) { .contact-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
 .contact .lead { color: #c3c9da; }
 .promise { list-style: none; padding: 0; margin: 1.5rem 0 2rem; }
 .promise li { padding: .5rem 0 .5rem 1.6rem; position: relative; }
@@ -281,7 +310,16 @@ footer { padding: 2rem 0; font-size: .9rem; color: var(--ink-soft); }
 <main>
   <section id="beach">
     <div class="wrap beach">
-      <img src="images/beach-in-front.avif" alt="Dolau Beach and Cardigan Bay directly in front of Gwel y Môr, New Quay" width="1440" height="1080">
+      <div class="beach-photos">
+        <figure>
+          <img src="images/exterior.avif" alt="Gwel y Môr seen from Dolau Beach, marked with a red circle and the words You are here">
+          <figcaption>Looking back at the apartment from the sand</figcaption>
+        </figure>
+        <figure>
+          <img src="images/beach-in-front.avif" alt="Dolau Beach and Cardigan Bay directly in front of Gwel y Môr, New Quay" loading="lazy">
+          <figcaption>And the view the other way</figcaption>
+        </figure>
+      </div>
       <div>
         <h2>The beach is across the road</h2>
         <p class="lead">Step out of the front door and you're on Dolau Beach, about 30 metres away. No car, no packing up for the day: pop back for lunch, a jumper or a cup of tea whenever you like.</p>
@@ -308,6 +346,7 @@ footer { padding: 2rem 0; font-size: .9rem; color: var(--ink-soft); }
         <figure><div class="frame"><img src="images/window-view.avif" alt="Open sea view from one of the apartment's windows" loading="lazy"></div><figcaption><span class="windows-num">5</span> Out to the horizon</figcaption></figure>
         <figure><div class="frame"><img src="images/window-view-2.avif" alt="Looking down on the beach from the apartment" loading="lazy"></div><figcaption><span class="windows-num">6</span> Down to the sand</figcaption></figure>
       </div>
+      <p class="cta-row"><a class="btn" href="#contact">Check dates and book direct</a><span>Email the family directly, no booking fees.</span></p>
     </div>
   </section>
 
@@ -381,6 +420,7 @@ footer { padding: 2rem 0; font-size: .9rem; color: var(--ink-soft); }
         <div class="place-groups" id="place-list"></div>
         <div id="map" role="region" aria-label="Map of Gwel y Môr and nearby places"></div>
       </div>
+      <p class="cta-row"><a class="btn" href="#contact">Check dates and book direct</a><span>Everything on this map is a short walk away.</span></p>
     </div>
   </section>
 
@@ -426,15 +466,96 @@ footer { padding: 2rem 0; font-size: .9rem; color: var(--ink-soft); }
           <li>Support 24 hours a day, 7 days a week during your stay.</li>
           <li>Hosting guests in New Quay for six years.</li>
         </ul>
-        <a class="btn" id="email-link" href="#contact">Email us</a>
+        <div class="book-options">
+          <a class="btn" id="email-link" href="#contact">Email us</a>
+          <a class="btn btn-alt" href="https://www.airbnb.co.uk/rooms/49238820">Book on Airbnb instead</a>
+        </div>
       </div>
       <img src="images/sunset.avif" alt="Sunset over Cardigan Bay from New Quay" loading="lazy">
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions and answers</h2>
+      <div class="faq">
+        <details>
+          <summary>How does booking direct work?</summary>
+          <div>
+            <ol class="steps">
+              <li><b>You enquire.</b> Email us with your dates and how many are in your party.</li>
+              <li><b>We confirm.</b> We check the dates, send you a price and our booking terms.</li>
+              <li><b>You pay a deposit by bank transfer.</b> That secures your dates. The balance is due [6 weeks] before you arrive.</li>
+            </ol>
+            <p>The deposit, balance and cancellation rules are set out in our <a href="terms.html">booking terms</a>. If you ever get an email saying our bank details have changed, please phone us before paying anything.</p>
+            <p>Prefer to book through Airbnb? You can <a href="https://www.airbnb.co.uk/rooms/49238820">book Gwel y Môr on Airbnb</a> instead.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What are the check-in and check-out times?</summary>
+          <div><p>Check-in is any time from 4pm until midnight, and check-out is by 10am. Check-in is self-service with a lockbox, so you can arrive when it suits you, and we'll send you the details before your stay.</p></div>
+        </details>
+        <details>
+          <summary>Is there a minimum stay?</summary>
+          <div><p>[In July and August we take bookings by the week, from Saturday to Saturday. The rest of the year short breaks of three nights or more are welcome.]</p></div>
+        </details>
+        <details>
+          <summary>Can we bring our dog?</summary>
+          <div><p>Sorry, we don't accept pets.</p></div>
+        </details>
+        <details>
+          <summary>What are the house rules?</summary>
+          <div>
+            <p>Gwel y Môr is our family's home from home, so please treat it with care and respect.</p>
+            <ul class="rules">
+              <li>Up to 6 overnight guests</li>
+              <li>No pets</li>
+              <li>No smoking, including vaping and e-cigarettes</li>
+              <li>No parties or events</li>
+              <li>No commercial photography or filming</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Are there stairs? Is there a lift?</summary>
+          <div><p>The apartment is on the first floor of a converted 1850s building. [There's no lift, and the entrance is up a flight of stairs], so it may not suit anyone who finds stairs difficult. Please ask if you'd like more detail.</p></div>
+        </details>
+        <details>
+          <summary>Where do we park?</summary>
+          <div><p>You can load and unload in the car park just below the apartment. For your stay, there's a public car park about 30 metres away (charges apply), and some free on-street parking nearby.</p></div>
+        </details>
+        <details>
+          <summary>Is there a cot?</summary>
+          <div><p>Yes, there's a cot in the main bedroom. We provide all other bed linen and towels, but please bring your own cot sheets and beach towels.</p></div>
+        </details>
+        <details>
+          <summary>How do we get there?</summary>
+          <div>
+            <p>By car, New Quay is roughly:</p>
+            <ul class="drive">
+              <li><span>Cardiff</span><b>2 hours 30</b></li>
+              <li><span>Birmingham</span><b>3 hours 15</b></li>
+              <li><span>Manchester</span><b>3 hours 45</b></li>
+              <li><span>London</span><b>5 hours</b></li>
+            </ul>
+            <p>By train, the nearest stations are Aberystwyth and Carmarthen, both about 45 minutes to an hour away by car. From Aberystwyth, the TrawsCymru T5 bus runs to New Quay in about an hour, though not every journey stops in the village, so check the timetable before you travel.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Is New Quay worth visiting out of season?</summary>
+          <div>
+            <p>Very much so. Autumn and winter bring quiet beaches, big skies and sunsets over the bay, and the apartment has full central heating, so it's cosy whatever the weather.</p>
+            <p>Dolphins are seen most often from spring to early autumn, but sightings are possible all year round, and boat trips run in winter when the weather allows. We also welcome guests for winter breaks, Christmas and New Year. Just ask about dates.</p>
+          </div>
+        </details>
+      </div>
+      <p class="cta-row"><a class="btn" href="#contact">Check dates and book direct</a></p>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">Gwel y Môr, Wellington Place, New Quay, Ceredigion, Wales. Map data © OpenStreetMap contributors.</div>
+  <div class="wrap">Gwel y Môr, Wellington Place, New Quay, Ceredigion, Wales. <a href="terms.html">Booking terms</a>. Map data © OpenStreetMap contributors.</div>
 </footer>
 
 <dialog id="viewer" aria-label="Photo">
